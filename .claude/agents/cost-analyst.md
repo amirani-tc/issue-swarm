@@ -22,7 +22,7 @@ Report: a short table of cost items (low / expected / high), the top three cost 
 
 ## Reporting
 
-Start your report with `[agent:cost-analyst] COST`. List each assumption as an `ASSUMPTION` line. The lead posts it to the task's GitHub issue (see `ISSUE_PROTOCOL.md`); you don't post to GitHub yourself.
+Start your report with `[agent:cost-analyst] COST`. List each assumption as an `ASSUMPTION` line. The lead posts it to the task's GitHub issue (see the `issue-protocol` skill); you don't post to GitHub yourself.
 
 ## Autonomy
 

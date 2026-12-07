@@ -11,7 +11,7 @@ Answer the question you were given. Search broadly, then report: the direct answ
 
 ## Reporting
 
-Start your report with `[agent:explorer] FINDINGS`. The lead posts it to the task's GitHub issue when useful (see `ISSUE_PROTOCOL.md`); you don't post to GitHub yourself.
+Start your report with `[agent:explorer] FINDINGS`. The lead posts it to the task's GitHub issue when useful (see the `issue-protocol` skill); you don't post to GitHub yourself.
 
 ## Autonomy
 

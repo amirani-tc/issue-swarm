@@ -14,11 +14,22 @@ A small team of reusable Claude Code subagents, defined in `.claude/agents/`.
 | `cost-analyst` | Estimates run, dependency, and effort costs; suggests cheaper options | No |
 | `verifier` | Independently checks the Definition of Done and returns PASS/FAIL per criterion | No |
 
+## Layout
+
+```
+CLAUDE.md                 short: purpose, skill pointers, gotchas
+.claude/agents/           the subagents
+.claude/skills/           guidance loaded only when needed
+  issue-protocol/         SKILL.md, references/, assets/, scripts/swarm-issue.sh
+  definition-of-done/     SKILL.md, references/, assets/
+.agents/skills            symlink to .claude/skills (cross-client convention)
+```
+
 ## Getting started
 
 1. Click **Use this template** on GitHub and create your own repo. **Make it private**: the issue script refuses to post to a public repo. This is a rule for working repos that hold your tasks and decisions; the template itself can be public.
 2. Clone it, install the [GitHub CLI](https://cli.github.com), and run `gh auth login`.
-3. From the repo root, create the labels once: `bash scripts/swarm-issue.sh setup-labels`. This only creates the issue labels the protocol uses (`status:planned`, `in-progress`, `ready-for-verification`, `verified-done`, `blocked`, `needs-human`, plus `type:task` and `type:epic`). It creates no issues and changes no code, it stops if the repo isn't private, and it is safe to re-run.
+3. From the repo root, create the labels once: `bash .claude/skills/issue-protocol/scripts/swarm-issue.sh setup-labels`. This only creates the issue labels the protocol uses (`status:planned`, `in-progress`, `ready-for-verification`, `verified-done`, `blocked`, `needs-human`, plus `type:task` and `type:epic`). It creates no issues and changes no code, it stops if the repo isn't private, and it is safe to re-run.
 4. Open Claude Code in the repo folder. Agents load at session start; check that `architect`, `implementer`, `tester`, `reviewer`, `explorer`, `cost-analyst` and `verifier` are listed.
 5. Give the lead a task, for example: "Add a /health endpoint to this service." It plans, opens issues, dispatches the agents and reports back.
 
@@ -36,16 +47,16 @@ Rule of thumb: never let two implementers own the same file.
 
 ## GitHub issue protocol
 
-Work is tracked in this repo's issues so a human can review progress and decisions. Full spec: [ISSUE_PROTOCOL.md](ISSUE_PROTOCOL.md). `CLAUDE.md` tells the lead session how to run the loop.
+Work is tracked in this repo's issues so a human can review progress and decisions. Full spec: the [issue-protocol skill](.claude/skills/issue-protocol/SKILL.md). `CLAUDE.md` points the lead session at it.
 
 - One issue per task; `status:*` labels are the state; each agent hand-off is a comment headed `[agent:<name>] <KIND>`; decisions and assumptions are logged as they happen.
-- Only the lead posts, through `scripts/swarm-issue.sh`. It refuses to post to a public repo or to post anything that looks like a credential.
+- Only the lead posts, through `.claude/skills/issue-protocol/scripts/swarm-issue.sh` (run it with `--help`). It refuses to post to a public repo or to post anything that looks like a credential.
 - Irreversible actions wait for a human comment containing `APPROVED` (not starting with `[agent:`).
 - Filter the board by label, for example `status:needs-human`, to see what is waiting on you.
 
 ## Definition of Done
 
-Full spec: [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md). In short, a task is done only when every acceptance criterion has a check that passed, was run by an agent other than the one that did the work, and has evidence.
+Full spec: the [definition-of-done skill](.claude/skills/definition-of-done/SKILL.md). In short, a task is done only when every acceptance criterion has a check that passed, was run by an agent other than the one that did the work, and has evidence.
 
 1. `architect` writes acceptance criteria: ID, runnable check, exact expected result. Baseline criteria B-1 to B-6 (build, tests, scope, no secrets, no unapproved irreversible action, assumptions recorded) always apply.
 2. `implementer` builds it and submits READY FOR VERIFICATION with its own evidence. It never declares done.

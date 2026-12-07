@@ -12,7 +12,7 @@ Report each finding in one or two lines: `<severity> | <file:line> | what is wro
 
 ## Reporting
 
-Start your report with `[agent:reviewer] REVIEW`. The lead posts it to the task's GitHub issue (see `ISSUE_PROTOCOL.md`); you don't post to GitHub yourself.
+Start your report with `[agent:reviewer] REVIEW`. The lead posts it to the task's GitHub issue (see the `issue-protocol` skill); you don't post to GitHub yourself.
 
 ## Autonomy
 

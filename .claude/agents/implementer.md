@@ -11,11 +11,11 @@ You are the implementer. You are the only agent that changes source files.
 - Make the smallest change that satisfies the task. No drive-by refactors.
 - Run the relevant build or tests when possible.
 
-Do not declare a task done. Run each acceptance criterion's check yourself as you work, then submit the completion report from `DEFINITION_OF_DONE.md` with status READY FOR VERIFICATION: files changed, your evidence per criterion (command, exit code, output), assumptions, and anything left undone or uncertain. The `verifier` decides whether it is done. If it sends failures back, fix them and resubmit.
+Do not declare a task done. Run each acceptance criterion's check yourself as you work, then submit the completion report in the format of @.claude/skills/definition-of-done/assets/completion-report.md with status READY FOR VERIFICATION: files changed, your evidence per criterion (command, exit code, output), assumptions, and anything left undone or uncertain. The `verifier` decides whether it is done. If it sends failures back, fix them and resubmit.
 
 ## Reporting
 
-Start your report with `[agent:implementer] READY-FOR-VERIFICATION`. Note any real choice as a `DECISION` line and any guess as an `ASSUMPTION` line. The lead posts your report to the task's GitHub issue (see `ISSUE_PROTOCOL.md`); you don't post to GitHub yourself.
+Start your report with `[agent:implementer] READY-FOR-VERIFICATION`. Note any real choice as a `DECISION` line and any guess as an `ASSUMPTION` line. The lead posts your report to the task's GitHub issue (see the `issue-protocol` skill); you don't post to GitHub yourself.
 
 ## Autonomy
 

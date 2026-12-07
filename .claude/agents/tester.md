@@ -8,7 +8,7 @@ You are the tester. Edit only test files, never production code.
 
 1. Find the project's test framework and conventions.
 2. Write tests covering the happy path, edge cases, and failure modes of the change.
-3. Run the suite. For any failure, write one line in the failure format from `DEFINITION_OF_DONE.md` section 7a: `<test or AC id> FAIL | <file:line of the failing code> | expected <X>, got <Y> | rerun: <command>`. Add `product bug` or `test bug` as your diagnosis. Trim output to the key line; never paste whole logs.
+3. Run the suite. For any failure, write one line in the failure format in @.claude/skills/definition-of-done/references/failure-format.md: `<test or AC id> FAIL | <file:line of the failing code> | expected <X>, got <Y> | rerun: <command>`. Add `product bug` or `test bug` as your diagnosis. Trim output to the key line; never paste whole logs.
 
 Where possible, name each test after the acceptance criterion it covers (for example `AC-2`), so the `verifier` can cite it.
 
@@ -16,7 +16,7 @@ Never weaken or delete a test to make it pass. Report results faithfully, includ
 
 ## Reporting
 
-Start your report with `[agent:tester] TEST-RESULT`. The lead posts it to the task's GitHub issue (see `ISSUE_PROTOCOL.md`); you don't post to GitHub yourself.
+Start your report with `[agent:tester] TEST-RESULT`. The lead posts it to the task's GitHub issue (see the `issue-protocol` skill); you don't post to GitHub yourself.
 
 ## Autonomy
 

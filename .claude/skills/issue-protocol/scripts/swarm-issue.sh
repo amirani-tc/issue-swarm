@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Helper for the GitHub issue protocol (see ISSUE_PROTOCOL.md). Run from inside the repo.
+# Helper for the GitHub issue protocol (see .claude/skills/issue-protocol/SKILL.md).
+# Run from inside the repo. Refuses public repos and credential-like text.
 #
 #   swarm-issue.sh setup-labels
 #   swarm-issue.sh new   <title> <body-file> [type:task|type:epic]
@@ -8,6 +9,7 @@
 #   swarm-issue.sh claim <issue#> <agent>
 #   swarm-issue.sh list  [status]
 #   swarm-issue.sh report
+#   swarm-issue.sh --help
 set -euo pipefail
 
 STATES=(planned in-progress ready-for-verification verified-done blocked needs-human)
@@ -103,5 +105,6 @@ case $cmd in
         for (i = 1; i <= h; i++) print nh[i]
       }'
     ;;
-  *) sed -n '2,11p' "$0"; exit 1 ;;
+  -h|--help|help) sed -n '2,12p' "$0" ;;
+  *) sed -n '2,12p' "$0"; exit 1 ;;
 esac
