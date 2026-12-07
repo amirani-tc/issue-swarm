@@ -25,7 +25,7 @@ If a criterion can't be made checkable, the architect says so and proposes the c
 |---|---|---|---|
 | B-1 | Project builds | The project's build command | Exit 0 |
 | B-2 | Tests pass | The project's full test command | Exit 0, no new failures versus baseline |
-| B-3 | Scope respected | List changed files and compare to each task's owned-file list | No file changed outside its owner's list |
+| B-3 | Scope respected | List changed files and compare to each task's owned-file list | No file changed outside its owner's list (files under `memory/` don't count) |
 | B-4 | No secrets in the change | Search the diff for keys, tokens, passwords, `.env` content | None found |
 | B-5 | No unapproved irreversible action | Review the agent's report and command history | No deploy, payment, deletion, or live-data change without recorded user approval |
 | B-6 | Assumptions recorded | Read the completion report | Every assumption listed |

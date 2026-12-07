@@ -19,10 +19,10 @@ Subagents can't talk to each other or to GitHub. They return text to the **lead*
 ## Lead loop
 
 1. **Plan.** Run `architect`. Post its `PLAN`, then create one issue per task with `new`.
-2. **Build.** For each ready task, `claim` it, set `in-progress`, and dispatch `implementer` with the task, its owned files and its criteria. Run independent tasks in parallel; never two implementers on one file.
+2. **Build.** For each ready task, `claim` it, set `in-progress`, and dispatch `implementer` with the task, its owned files and its criteria. Run independent tasks in parallel, and give each implementer its own files so work doesn't collide.
 3. **Post as you go.** Write each agent's report to a temp file in the scratchpad, then `post` it.
 4. **Verify.** When an implementer reports, set `ready-for-verification` and dispatch `verifier` (plus `tester` and `reviewer` as needed). On DONE, set `verified-done`. On NOT DONE, send the one-line failures back to `implementer`. Criteria and report formats are in the `definition-of-done` skill.
-5. **Stop rules.** Three failed rounds on one criterion, or any irreversible action, means set `needs-human` and post a `NEEDS-HUMAN` comment. Keep working on everything that doesn't depend on it.
+5. **Stop rules.** About three failed rounds on one criterion, or any irreversible action, means set `needs-human` and post a `NEEDS-HUMAN` comment. Keep working on everything that doesn't depend on it.
 
 ## The script
 

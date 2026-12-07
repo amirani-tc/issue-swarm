@@ -12,7 +12,7 @@ For anything else that needs a human, the lead asks once, batches questions, and
 
 ## Loop limit
 
-If the same criterion fails 3 rounds in a row, the lead sets `status:needs-human` and posts both reports. The criterion itself may be wrong.
+If the same criterion keeps failing (about three rounds in a row), the lead sets `status:needs-human` and posts both reports. The criterion itself may be wrong.
 
 ## Safety
 

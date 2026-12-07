@@ -22,6 +22,8 @@ CLAUDE.md                 short: purpose, skill pointers, gotchas
 .claude/skills/           guidance loaded only when needed
   issue-protocol/         SKILL.md, references/, assets/, scripts/swarm-issue.sh
   definition-of-done/     SKILL.md, references/, assets/
+  shared-memory/          SKILL.md, scripts/mem-write.sh
+memory/                   org/ (human, read-only), team/, agents/<name>/ scratchpads
 .agents/skills            symlink to .claude/skills (cross-client convention)
 ```
 

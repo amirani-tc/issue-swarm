@@ -7,3 +7,12 @@ node_modules/
 state/
 __pycache__/
 *.pyc
+
+# Agent-written memory stays local by default (see memory/README.md).
+memory/team/*
+!memory/team/.gitkeep
+memory/agents/*/*
+!memory/agents/*/.gitkeep
+memory/.log
+memory/.history/
+memory/.lock-*
