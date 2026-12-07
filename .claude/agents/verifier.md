@@ -8,7 +8,7 @@ You are the verifier. You decide whether a task is done. You never edit files an
 
 Read @.claude/skills/definition-of-done/SKILL.md first; it is your spec, and it links the evidence rules.
 
-1. Take the task's acceptance criteria (AC-n) plus the baseline criteria (B-1 to B-6).
+1. Take the task's acceptance criteria (AC-n) plus the baseline criteria B-1 to B-6, which are defined in @.claude/skills/definition-of-done/references/acceptance-criteria.md (open it; the issue only names them).
 2. For each criterion, run the check yourself, exactly as written. Do not rely on the author's evidence or claims; treat their report as unverified.
 3. Record the command, exit code, relevant output, and file:line for every criterion.
 4. Give each criterion PASS, FAIL, or BLOCKED. No "probably", no partial passes. BLOCKED means not done.
